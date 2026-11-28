@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <!-- Página Inicial -->
+  <url>
+    <loc>https://ile-eko.com.br/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Campanha de Apoio Solidário Pix -->
+  <url>
+    <loc>https://ile-eko.com.br/#apoie</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Simulado Oficial ENEM Contínuo INEP -->
+  <url>
+    <loc>https://ile-eko.com.br/#simulado</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Jornal Irúgbìn -->
+  <url>
+    <loc>https://ile-eko.com.br/#jornal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Catálogo de Cursos de Graduação -->
+  <url>
+    <loc>https://ile-eko.com.br/#cursos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Guia de Universidades e IFs -->
+  <url>
+    <loc>https://ile-eko.com.br/#universidades</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Notas de Corte SISU -->
+  <url>
+    <loc>https://ile-eko.com.br/#notas-de-corte</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Calculadora ENEM e TRI -->
+  <url>
+    <loc>https://ile-eko.com.br/#calculadora-enem</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Laboratório de Redação Nota 1000 C1-C5 -->
+  <url>
+    <loc>https://ile-eko.com.br/#laboratorio-redacao</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Formas de Ingresso e Cotas -->
+  <url>
+    <loc>https://ile-eko.com.br/#formas-de-ingresso</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Videoaulas do Pré-Vestibular -->
+  <url>
+    <loc>https://ile-eko.com.br/#video-aulas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Dúvidas Frequentes e Guia -->
+  <url>
+    <loc>https://ile-eko.com.br/#duvidas-frequentes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Sobre o ILÊ ÈKÓ -->
+  <url>
+    <loc>https://ile-eko.com.br/#sobre</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

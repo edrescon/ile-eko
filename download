@@ -1,0 +1,174 @@
+# ==============================================================================
+# CONFIGURAÇÃO APACHE / LOCAWEB — PLATAFORMA ILÊ ÈKÓ
+# Pré-Vestibular Social ILÊ ÈKÓ & Jornal Irúgbìn
+# Otimizado para Hospedagem Linux Locaweb (cPanel / Painel Locaweb)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. CODIFICAÇÃO UTF-8 PADRÃO (Essencial para caracteres em português e iorubá)
+# ------------------------------------------------------------------------------
+AddDefaultCharset UTF-8
+DefaultLanguage pt-BR
+
+# ------------------------------------------------------------------------------
+# 2. TIPOS MIME MODERNOS
+# ------------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType application/javascript              .js .mjs
+  AddType text/css                            .css
+  AddType application/json                    .json
+  AddType application/manifest+json           .webmanifest .json
+  AddType image/svg+xml                       .svg .svgz
+  AddType image/webp                          .webp
+  AddType image/x-icon                        .ico
+  AddType font/woff                           .woff
+  AddType font/woff2                          .woff2
+  AddType font/ttf                            .ttf
+  AddType font/otf                            .otf
+  AddType application/pdf                     .pdf
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. REESCRITA DE URLS, FORÇAR HTTPS E ROTEAMENTO SPA (mod_rewrite)
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 3.1 Forçar HTTPS automaticamente (Certificado SSL Locaweb / Let's Encrypt)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 3.2 Redirecionamento amigável de rotas SPA diretas para Hash (#)
+  # Exemplo: https://seusite.com.br/apoie -> https://seusite.com.br/#apoie
+  # Exemplo: https://seusite.com.br/simulado -> https://seusite.com.br/#simulado
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(home|teste-vocacional|cursos|universidades|notas-de-corte|calculadora-enem|onde-tenho-chance|comparador|formas-de-ingresso|guia-do-estudante|laboratorio-redacao|simulado|cronograma-estudos|bonificacao-regional|permanencia-estudantil|duvidas-frequentes|faq|guia-do-vestibulando|ia-ile-eko|video-aulas|jornal|jornal-ile-eko|sobre|dashboard|fontes-e-metodologia|admin|apoie|colabore|doar)/?$ index.html#$1 [NE,R=302,L]
+
+  # 3.3 Se o arquivo não existir fisicamente e não for rota conhecida, entrega index.html ou 404
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^$ index.html [L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 4. COMPRESSÃO GZIP / DEFLATE (Acelera o carregamento em até 70%)
+# ------------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 5. CACHE DE NAVEGADOR (mod_expires - Economiza tráfego e acelera visitas)
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Padrão: 1 mês
+  ExpiresDefault "access plus 1 month"
+
+  # HTML: Sem cache longo para refletir atualizações imediatamente
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # CSS e JavaScript: 1 ano (com cache busting padrão)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Imagens e Mídia
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # Fontes
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+
+  # Documentos PDF
+  ExpiresByType application/pdf "access plus 1 month"
+
+  # JSON e Manifest
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 6. CABEÇALHOS DE SEGURANÇA (mod_headers)
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Previne ataque MIME-sniffing
+  Header set X-Content-Type-Options "nosniff"
+
+  # Previne clickjacking (permite embedding somente no mesmo domínio)
+  Header set X-Frame-Options "SAMEORIGIN"
+
+  # Proteção contra XSS em navegadores legados
+  Header set X-XSS-Protection "1; mode=block"
+
+  # Controle de Referrer para maior privacidade
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Permissões de APIs sensíveis
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Cache-Control específico para HTML
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 7. PROTEÇÃO DE ARQUIVOS INTERNOS E SENSÍVEIS
+# ------------------------------------------------------------------------------
+# Impede visualização da listagem de diretórios (segurança)
+Options -Indexes
+
+# Bloqueia acesso a arquivos de configuração, scripts de migração, dumps e git
+<FilesMatch "(^\.|\.(sql|sh|env|bak|config|log|md)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Garante que o manifest.json continue acessível para PWA
+<Files "manifest.json">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</Files>
+
+# ------------------------------------------------------------------------------
+# 8. PÁGINAS DE ERRO PERSONALIZADAS
+# ------------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html

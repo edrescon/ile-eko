@@ -1,0 +1,12 @@
+# ==============================================================================
+# ROBOTS.TXT — PLATAFORMA ILÊ ÈKÓ
+# Pré-Vestibular Social ILÊ ÈKÓ • Núcleo IEAR/UFF & UNEafro Brasil
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /admin
+
+# Sitemap Oficial para indexação no Google, Bing e outros buscadores
+Sitemap: https://ile-eko.com.br/sitemap.xml

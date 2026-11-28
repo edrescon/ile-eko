@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página Não Encontrada (404) — ILÊ ÈKÓ</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="assets/logo-ile-eko.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Se o usuário acessou uma rota direta sem o hash (ex: /apoie ou /simulado),
+    // redireciona automaticamente para o index.html com o hash correto!
+    (function() {
+      var parts = window.location.pathname.replace(/\/+$/,'').split('/'); var path = parts.pop(); var base = parts.join('/') + '/';
+      var rotas = [
+        'home','teste-vocacional','cursos','universidades','notas-de-corte',
+        'calculadora-enem','onde-tenho-chance','comparador','formas-de-ingresso',
+        'guia-do-estudante','laboratorio-redacao','simulado','cronograma-estudos',
+        'bonificacao-regional','permanencia-estudantil','duvidas-frequentes','faq',
+        'guia-do-vestibulando','ia-ile-eko','video-aulas','jornal','jornal-ile-eko',
+        'sobre','dashboard','fontes-e-metodologia','admin','apoie','colabore','doar'
+      ];
+      if (rotas.indexOf(path) !== -1) {
+        window.location.replace(base + 'index.html#' + path);
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[#0D3B2E] text-white min-h-screen flex flex-col items-center justify-center p-4 selection:bg-emerald-500 selection:text-white font-sans">
+  
+  <main class="max-w-xl w-full bg-gradient-to-b from-gray-900/90 to-emerald-950/90 p-8 sm:p-12 rounded-3xl border border-emerald-500/30 shadow-2xl text-center space-y-6 animate-fadeIn">
+    
+    <!-- Logo do ILÊ ÈKÓ -->
+    <div class="flex justify-center">
+      <img src="assets/logo-ile-eko.png" alt="Logo ILÊ ÈKÓ" class="w-24 h-24 object-contain rounded-full border-2 border-emerald-400 shadow-lg" />
+    </div>
+
+    <!-- Título 404 com Estilo -->
+    <div class="space-y-2">
+      <span class="px-3.5 py-1 rounded-full bg-red-600/40 text-red-200 text-xs font-black uppercase tracking-wider border border-red-500/40">
+        Erro 404 • Página não encontrada
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        Caminho Não Encontrado
+      </h1>
+      <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+        A página que você tentou acessar não existe ou mudou de endereço. Mas a sua jornada rumo à universidade pública continua firme por aqui!
+      </p>
+    </div>
+
+    <!-- Atalhos Rápidos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-bold">
+      <a href="index.html#home" class="p-3 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl shadow transition-transform hover:scale-105 flex items-center justify-center gap-2">
+        <span>🏠</span> Início da Plataforma
+      </a>
+      <a href="index.html#simulado" class="p-3 bg-orange-700 hover:bg-orange-600 text-white rounded-xl shadow transition-transform hover:scale-105 flex items-center justify-center gap-2">
+        <span>📝</span> Simulado Oficial ENEM
+      </a>
+      <a href="index.html#cursos" class="p-3 bg-teal-800 hover:bg-teal-700 text-white rounded-xl shadow transition-transform hover:scale-105 flex items-center justify-center gap-2">
+        <span>🎓</span> Catálogo de Cursos
+      </a>
+      <a href="index.html#jornal" class="p-3 bg-amber-700 hover:bg-amber-600 text-white rounded-xl shadow transition-transform hover:scale-105 flex items-center justify-center gap-2">
+        <span>🌱</span> Jornal Irúgbìn
+      </a>
+    </div>
+
+    <!-- Banner de Apoio -->
+    <div class="pt-2 border-t border-emerald-800/60">
+      <a href="index.html#apoie" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-black shadow transition-all">
+        <span>❤️</span> Apoie o Pré-Vestibular Social ILÊ ÈKÓ
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="mt-8 text-xs text-emerald-300/60 text-center">
+    Pré-Vestibular Social ILÊ ÈKÓ • Núcleo IEAR/UFF & UNEafro Brasil
+  </footer>
+
+</body>
+</html>

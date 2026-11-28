@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILÊ ÈKÓ — Plataforma Inteligente de Orientação para o Ensino Superior</title>
+  <meta name="description" content="Portal completo de orientação universitária e preparação para o ensino superior do Pré-Vestibular Social ILÊ ÈKÓ. Teste vocacional, laboratório de redação C5, cronograma semanal, calculadora ENEM, notas de corte SISU, guia de universidades e IA educacional." />
+  <meta name="keywords" content="ILÊ ÈKÓ, pré-vestibular social, ENEM, SISU, UFF, UNEafro Brasil, redação nota 1000, simulado ENEM, notas de corte, orientação vocacional, Angra dos Reis" />
+  <meta name="author" content="Pré-Vestibular Social ILÊ ÈKÓ • Núcleo IEAR/UFF & UNEafro Brasil" />
+  <meta name="theme-color" content="#0D3B2E" />
+
+  <!-- Favicon & Ícones Mobile PWA -->
+  <link rel="icon" type="image/png" href="assets/logo-ile-eko.png" />
+  <link rel="apple-touch-icon" href="assets/logo-ile-eko.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Metatags Open Graph (Compartilhamento no WhatsApp, Facebook e LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="ILÊ ÈKÓ" />
+  <meta property="og:title" content="ILÊ ÈKÓ — Plataforma Universitária Popular & Pré-Vestibular Social" />
+  <meta property="og:description" content="Simulado ENEM contínuo do INEP, redação C1-C5, catálogo de cursos, notas de corte SISU, jornal Irúgbìn e campanha de apoio comunitário." />
+  <meta property="og:image" content="assets/logo-ile-eko.png" />
+
+  <!-- Metatags Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ILÊ ÈKÓ — Plataforma Universitária Popular & Pré-Vestibular Social" />
+  <meta name="twitter:description" content="Simulado ENEM contínuo do INEP, redação C1-C5, catálogo de cursos, notas de corte SISU, jornal Irúgbìn e campanha de apoio comunitário." />
+  <meta name="twitter:image" content="assets/logo-ile-eko.png" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0D3B2E',
+              primary: '#164E3F',
+              light: '#3C8D72',
+              teal: '#56A38B',
+              gold: '#D97706',
+              surface: '#F8FAF8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fontes Google (Inter, Plus Jakarta Sans, Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos Customizados do Design System & Acessibilidade -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Mozilla PDF.js para renderização universal de arquivos PDF em Canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <!-- Handler global de erros JS (exibe em desenvolvimento local, silencioso em produção) -->
+  <script>
+    window.onerror = function(msg, src, line, col, err) {
+      var isDev = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (isDev) {
+        var box = document.getElementById('js-error-banner');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'js-error-banner';
+          box.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#7f1d1d;color:#fff;font-size:12px;padding:8px 16px;z-index:9999;font-family:monospace;';
+          document.body.appendChild(box);
+        }
+        box.innerHTML = '⚠️ <strong>Erro JS:</strong> ' + msg + ' | Arquivo: ' + src + ' | Linha: ' + line;
+      } else {
+        console.warn('Aviso JS capturado:', msg, src, line);
+      }
+      return false;
+    };
+  </script>
+  <style>.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}.scrollbar-hide::-webkit-scrollbar{display:none}</style>
+  <script>window.ILE_EKO_CONFIG = window.ILE_EKO_CONFIG || {
+    registryEndpoint: "",
+    supabaseUrl: "https://jnwkzesiercqomdcfopz.supabase.co",
+    supabaseKey: "sb_publishable_tJzAJL6qHgX_47eSEbe1vA_nBiAC0jb",
+    geminiApiKey: ""
+  };</script>
+</head>
+<body class="bg-[#F8FAF8] text-[#10221B] min-h-screen flex flex-col antialiased">
+
+  <!-- Link de Acessibilidade: Pular para o Conteúdo Principal (WCAG AA) -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- BARRA DE ACESSIBILIDADE UNIVERSAL SUPERIOR -->
+  <div id="accessibility-bar-container"></div>
+
+  <!-- ==================== TOPBAR PROFISSIONAL (BARRA SUPERIOR) ==================== -->
+  <header id="app-topbar" class="app-topbar sticky top-0 z-40 transition-all shadow-sm">
+    <div class="w-full px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Esquerda: Botão Toggle da Sidebar + Logo + Breadcrumb -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Botão Desktop para Recolher/Expandir Sidebar -->
+          <button id="sidebar-toggle-btn" type="button" onclick="document.body.classList.toggle('sidebar-collapsed')" class="hidden lg:inline-flex items-center justify-center p-2 rounded-xl text-gray-600 hover:bg-emerald-50 hover:text-emerald-900 transition-colors" title="Recolher / Expandir Menu Lateral" aria-label="Alternar Menu Lateral">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+          </button>
+
+          <!-- Botão Mobile para Abrir Drawer Lateral -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-600" aria-label="Abrir Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <!-- Marca ILÊ ÈKÓ -->
+          <a href="#home" class="flex items-center gap-2.5 shrink-0 group" aria-label="ILÊ ÈKÓ — Início">
+            <img src="assets/logo-ile-eko.png" alt="Logo ILÊ ÈKÓ" class="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-full border-2 border-emerald-800 shadow-sm group-hover:scale-105 transition-transform" />
+            <div class="leading-none">
+              <span class="block font-black text-base sm:text-lg tracking-tight text-emerald-950 whitespace-nowrap">ILÊ ÈKÓ</span>
+              <span class="hidden sm:block text-[10px] font-bold text-emerald-700 tracking-wide uppercase whitespace-nowrap mt-0.5">Portal Universitário</span>
+            </div>
+          </a>
+
+          <!-- Divisor & Breadcrumb da Seção Ativa -->
+          <div class="hidden xl:flex items-center gap-2 pl-3 ml-1 border-l border-gray-200 text-xs">
+            <span class="text-gray-400 font-medium">Plataforma</span>
+            <span class="text-gray-300">/</span>
+            <span id="topbar-breadcrumb" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 font-bold whitespace-nowrap">🏠 Visão Geral</span>
+          </div>
+        </div>
+
+        <!-- Centro: Busca Rápida Global -->
+        <div class="hidden md:flex items-center flex-1 max-w-md mx-2">
+          <div class="relative w-full">
+            <input type="text" id="topbar-search-input"
+              placeholder="Pesquisar curso, universidade ou cidade (ex: Física UFF)..."
+              onkeypress="if(event.key === 'Enter') App.executeGlobalSearch(this.value)"
+              class="w-full pl-9 pr-16 py-2 bg-gray-100/90 hover:bg-gray-100 focus:bg-white border border-gray-200 rounded-xl text-xs font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition-all" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button type="button" onclick="App.executeGlobalSearch(document.getElementById('topbar-search-input').value)" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-emerald-800 hover:bg-emerald-900 text-white text-[10px] font-bold rounded-lg transition-colors" style="min-height: 26px;">
+              Buscar
+            </button>
+          </div>
+        </div>
+
+        <!-- Direita: Atalhos Rápidos + Admin + Painel + Login -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="ApoieModule.abrirModal()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-black whitespace-nowrap shadow-sm transition-transform hover:scale-105" title="Apoie o Pré-Vestibular Social ILÊ ÈKÓ">
+            <span>❤️</span> <span class="hidden sm:inline">Apoie o Pré</span>
+          </button>
+          <a href="#video-aulas" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 text-xs font-bold whitespace-nowrap transition-all shadow-sm" title="Videoaulas do Pré">
+            <span>🎥</span> <span class="hidden sm:inline">Aulas</span>
+          </a>
+          <a href="#jornal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold whitespace-nowrap transition-all shadow-sm" title="Jornal Irúgbìn">
+            <span>🌱</span> <span class="hidden sm:inline">Jornal</span>
+          </a>
+          <a href="#simulado" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-200 text-xs font-bold whitespace-nowrap transition-all" title="Simulado ENEM Oficial">
+            <span>📝</span> <span class="hidden lg:inline">Simulado</span>
+          </a>
+          <a href="#duvidas-frequentes" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold whitespace-nowrap transition-all" title="Central de Dúvidas & Guia do Vestibulando">
+            <span>💡</span> <span class="hidden lg:inline">Dúvidas & Guia</span>
+          </a>
+          <a id="admin-nav-link" href="#admin" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs font-black whitespace-nowrap transition-all" title="Painel do Administrador">
+            🛡️ <span class="hidden md:inline">Admin</span>
+          </a>
+          <a href="#dashboard" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-900 text-xs font-bold whitespace-nowrap transition-all" title="Meu Painel do Estudante">
+            👤 <span class="hidden xl:inline">Meu Painel</span>
+          </a>
+          <button id="header-login-btn" type="button" class="btn bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5 whitespace-nowrap transition-all" style="min-height: 38px;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#FFFFFF" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+            <span class="hidden sm:inline">Entrar</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MENU MOBILE DRAWER (TELAS MENORES) ==================== -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden lg:hidden animate-fadeIn">
+    <div class="fixed inset-y-0 left-0 max-w-xs w-full bg-white shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-4">
+          <div class="flex items-center gap-2.5">
+            <img src="assets/logo-ile-eko.png" alt="Logo ILÊ ÈKÓ" class="w-9 h-9 object-contain rounded-full border border-emerald-700" />
+            <div>
+              <span class="font-black text-base text-emerald-950 block leading-none">ILÊ ÈKÓ</span>
+              <span class="text-[10px] font-bold text-emerald-700 uppercase">Navegação Rápida</span>
+            </div>
+          </div>
+          <button id="mobile-menu-close" class="p-2 rounded-xl text-gray-500 hover:bg-gray-100 font-bold text-lg" aria-label="Fechar Menu">✕</button>
+        </div>
+
+        <!-- Busca Mobile -->
+        <div class="mb-4">
+          <div class="flex gap-1.5">
+            <input type="text" id="mobile-search-input" placeholder="Buscar curso ou faculdade..."
+              onkeypress="if(event.key === 'Enter'){ App.executeGlobalSearch(this.value); document.getElementById('mobile-menu-drawer').classList.add('hidden'); }"
+              class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs" />
+            <button type="button" onclick="App.executeGlobalSearch(document.getElementById('mobile-search-input').value); document.getElementById('mobile-menu-drawer').classList.add('hidden');" class="px-3 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">🔍</button>
+          </div>
+        </div>
+
+        <nav class="space-y-1 text-xs font-semibold text-gray-700" aria-label="Menu Mobile">
+          <div class="sidebar-section-title">Visão Geral</div>
+          <a href="#home" class="sidebar-link nav-link active"><span>🏠 Início</span></a>
+          <a href="#dashboard" class="sidebar-link nav-link"><span>👤 Meu Painel do Estudante</span></a>
+
+          <div class="sidebar-section-title">1. Descubra seu Caminho</div>
+          <a href="#teste-vocacional" class="sidebar-link nav-link"><span>🧭 Teste Vocacional</span></a>
+          <a href="#cursos" class="sidebar-link nav-link"><span>🎓 Catálogo de Cursos</span></a>
+          <a href="#universidades" class="sidebar-link nav-link"><span>🏛️ Universidades & IFs</span></a>
+
+          <div class="sidebar-section-title">2. Preparação ENEM</div>
+          <a href="#video-aulas" class="sidebar-link nav-link"><span>🎥 Videoaulas do Pré</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-red-100 text-red-900 font-bold">Aulas</span></a>
+          <a href="#simulado" class="sidebar-link nav-link"><span>📝 Simulado Oficial ENEM</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 font-bold">∞ INEP</span></a>
+          <a href="#laboratorio-redacao" class="sidebar-link nav-link"><span>✍️ Laboratório de Redação</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">C1-C5</span></a>
+          <a href="#cronograma-estudos" class="sidebar-link nav-link"><span>📅 Cronograma Semanal</span></a>
+
+          <div class="sidebar-section-title">3. Ingresso & Simulação</div>
+          <a href="#onde-tenho-chance" class="sidebar-link nav-link"><span>🟢 Onde Tenho Chance</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">SISU</span></a>
+          <a href="#notas-de-corte" class="sidebar-link nav-link"><span>📊 Notas de Corte MEC</span></a>
+          <a href="#calculadora-enem" class="sidebar-link nav-link"><span>🧮 Calculadora ENEM/TRI</span></a>
+          <a href="#bonificacao-regional" class="sidebar-link nav-link"><span>📈 Bônus Regional (+10%)</span></a>
+          <a href="#comparador" class="sidebar-link nav-link"><span>⚖️ Comparador de Cursos</span></a>
+
+          <div class="sidebar-section-title">4. Permanência & Apoio</div>
+          <a href="#duvidas-frequentes" class="sidebar-link nav-link"><span>💡 Dúvidas & Guia do Vestibulando</span></a>
+          <a href="#permanencia-estudantil" class="sidebar-link nav-link"><span>🏠 Auxílios & PNAES</span></a>
+          <a href="#formas-de-ingresso" class="sidebar-link nav-link"><span>📖 SISU, PROUNI, FIES & Cotas</span></a>
+
+          <div class="sidebar-section-title">Comunidade & Solidariedade</div>
+          <a href="#apoie" class="sidebar-link nav-link bg-amber-50 text-amber-950 font-bold border border-amber-200"><span>❤️ Apoie o ILÊ ÈKÓ</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-extrabold">Pix</span></a>
+          <a href="#jornal" class="sidebar-link nav-link"><span>🌱 Jornal Irúgbìn</span><span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">Jornal</span></a>
+          <a href="#sobre" class="sidebar-link nav-link"><span>📜 Sobre o ILÊ ÈKÓ</span></a>
+          <a href="#fontes-e-metodologia" class="sidebar-link nav-link"><span>🏛️ Fontes Oficiais MEC</span></a>
+          <a id="admin-nav-link-mobile" href="#admin" class="hidden sidebar-link nav-link text-purple-900 bg-purple-50 font-black"><span>🛡️ Painel Administrativo</span></a>
+        </nav>
+      </div>
+      <div class="pt-4 mt-4 border-t border-gray-100 text-[11px] text-gray-500 text-center">
+        Pré-Vestibular Social ILÊ ÈKÓ © 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL: SIDEBAR LATERAL + ÁREA PRINCIPAL ==================== -->
+  <div class="flex flex-1 min-h-[calc(100vh-4rem)] relative">
+
+    <!-- SIDEBAR LATERAL FIXA (DESKTOP) -->
+    <aside id="app-sidebar" class="app-sidebar hidden lg:flex lg:flex-col shrink-0 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto select-none z-30" aria-label="Menu Lateral Principal">
+      <div class="p-3.5 flex-1 space-y-1">
+
+        <div class="sidebar-section-title">Visão Geral</div>
+        <a href="#home" class="sidebar-link nav-link active">
+          <span class="flex items-center gap-2.5"><span>🏠</span> <span>Início</span></span>
+        </a>
+        <a href="#dashboard" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>👤</span> <span>Meu Painel</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-bold">Aluno</span>
+        </a>
+
+        <div class="sidebar-section-title">1. Descubra seu Caminho</div>
+        <a href="#teste-vocacional" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🧭</span> <span>Teste Vocacional</span></span>
+        </a>
+        <a href="#cursos" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🎓</span> <span>Catálogo de Cursos</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600 font-bold">40+</span>
+        </a>
+        <a href="#universidades" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🏛️</span> <span>Universidades & IFs</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-bold">INEP</span>
+        </a>
+
+        <div class="sidebar-section-title">2. Preparação ENEM</div>
+        <a href="#video-aulas" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🎥</span> <span>Videoaulas do Pré</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-red-100 text-red-900 border border-red-200 font-extrabold">Aulas</span>
+        </a>
+        <a href="#simulado" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📝</span> <span>Simulado Oficial</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-200 font-extrabold">∞ INEP</span>
+        </a>
+        <a href="#laboratorio-redacao" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>✍️</span> <span>Redação Nota 1000</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold">C1-C5</span>
+        </a>
+        <a href="#cronograma-estudos" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📅</span> <span>Planner Semanal</span></span>
+        </a>
+
+        <div class="sidebar-section-title">3. Ingresso & Chances</div>
+        <a href="#onde-tenho-chance" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🟢</span> <span>Onde Tenho Chance</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-extrabold">Match</span>
+        </a>
+        <a href="#notas-de-corte" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📊</span> <span>Notas de Corte MEC</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">2026.1</span>
+        </a>
+        <a href="#calculadora-enem" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🧮</span> <span>Calculadora ENEM</span></span>
+        </a>
+        <a href="#bonificacao-regional" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📈</span> <span>Bônus Regional</span></span>
+        </a>
+        <a href="#comparador" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>⚖️</span> <span>Comparador</span></span>
+        </a>
+
+        <div class="sidebar-section-title">4. Permanência & Apoio</div>
+        <a href="#duvidas-frequentes" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>💡</span> <span>Dúvidas & Guia</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-bold">FAQ</span>
+        </a>
+        <a href="#permanencia-estudantil" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🏠</span> <span>Auxílios & PNAES</span></span>
+        </a>
+        <a href="#formas-de-ingresso" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📖</span> <span>Cotas, SISU & PROUNI</span></span>
+        </a>
+
+        <div class="sidebar-section-title">Comunidade & Solidariedade</div>
+        <a href="#apoie" class="sidebar-link nav-link bg-amber-50/70 hover:bg-amber-100/80 text-amber-950 font-bold border border-amber-200/60">
+          <span class="flex items-center gap-2.5"><span>❤️</span> <span>Apoie o ILÊ ÈKÓ</span></span>
+          <span class="sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white font-extrabold">Pix</span>
+        </a>
+        <a href="#jornal" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🌱</span> <span>Jornal Irúgbìn</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-bold">Jornal</span>
+        </a>
+
+        <div class="sidebar-section-title">Institucional</div>
+        <a href="#sobre" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>📜</span> <span>Sobre o ILÊ ÈKÓ</span></span>
+        </a>
+        <a href="#fontes-e-metodologia" class="sidebar-link nav-link">
+          <span class="flex items-center gap-2.5"><span>🏛️</span> <span>Fontes Oficiais MEC</span></span>
+        </a>
+        <a id="admin-nav-link-sidebar" href="#admin" class="hidden sidebar-link nav-link bg-purple-50 text-purple-900 border border-purple-200">
+          <span class="flex items-center gap-2.5"><span>🛡️</span> <span>Administração</span></span>
+          <span class="sidebar-badge text-[10px] px-1.5 py-0.5 rounded bg-purple-200 text-purple-950 font-black">Admin</span>
+        </a>
+
+      </div>
+
+      <!-- Rodapé da Sidebar: Card de Dados Oficiais -->
+      <div class="p-3.5 border-t border-gray-200/80 bg-emerald-950/5">
+        <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-900 text-white space-y-1.5 shadow-sm">
+          <div class="flex items-center justify-between text-[10px] font-bold text-emerald-300 uppercase tracking-wider">
+            <span>🏛️ Base Oficial MEC</span>
+            <span>2026.1</span>
+          </div>
+          <p class="text-[11px] text-emerald-100 leading-snug">
+            Integrado ao Censo Superior INEP e Portal Acesso Único.
+          </p>
+          <a href="https://acessounico.mec.gov.br/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10px] font-black text-yellow-300 hover:underline pt-0.5">
+            acessounico.mec.gov.br ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLUNA DE CONTEÚDO PRINCIPAL + RODAPÉ -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- CONTEÚDO PRINCIPAL (SPA CONTAINER) -->
+      <main id="conteudo" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="app-view active space-y-16">
+      
+      <!-- HERO PRINCIPAL -->
+      <div class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 opacity-10 pointer-events-none">
+          <img src="assets/logo-ile-eko.png" alt="Marca D'água ILÊ ÈKÓ" class="w-96 h-96 object-contain" />
+        </div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-800/80 border border-emerald-500/30 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-6">
+            <span>🌱</span> Educação • Ancestralidade • Pertencimento • Futuro
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+            Seu futuro começa com <span class="text-emerald-300">uma escolha</span>.
+            <span class="block text-xl sm:text-3xl lg:text-4xl font-bold text-emerald-200 mt-2 leading-snug">E a informação certa transforma escolhas em oportunidades reais.</span>
+          </h1>
+
+          <p class="text-emerald-100 text-sm sm:text-base lg:text-lg font-normal leading-relaxed mb-8">
+            O <strong>ILÊ ÈKÓ</strong> é um ecossistema de orientação e permanência para estudantes de pré-vestibulares comunitários e sociais. Siga as 4 etapas da sua trajetória universitária.
+          </p>
+
+          <!-- 4 Etapas da Jornada do Estudante -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-10">
+
+            <!-- Etapa 1 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-3 hover:bg-white/15 transition-all">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-7 h-7 rounded-full bg-emerald-400 text-emerald-950 flex items-center justify-center text-xs font-black flex-shrink-0">1</span>
+                <span class="text-sm font-black text-white leading-tight">Descubra seu Caminho</span>
+              </div>
+              <div class="space-y-2 pl-1">
+                <a href="#teste-vocacional" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🧭 Teste Vocacional</a>
+                <a href="#cursos" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🎓 Catálogo de Cursos</a>
+                <a href="#universidades" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🏛️ Universidades & IFs</a>
+              </div>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-3 hover:bg-white/15 transition-all">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-7 h-7 rounded-full bg-yellow-400 text-yellow-950 flex items-center justify-center text-xs font-black flex-shrink-0">2</span>
+                <span class="text-sm font-black text-white leading-tight">Prepare-se para o ENEM</span>
+              </div>
+              <div class="space-y-2 pl-1">
+                <a href="#video-aulas" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🎥 Videoaulas do Pré</a>
+                <a href="#simulado" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">📝 Simulado ENEM Oficial</a>
+                <a href="#laboratorio-redacao" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">✍️ Laboratório de Redação C1–C5</a>
+                <a href="#cronograma-estudos" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">📅 Planner Semanal Inteligente</a>
+              </div>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-3 hover:bg-white/15 transition-all">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-7 h-7 rounded-full bg-blue-400 text-blue-950 flex items-center justify-center text-xs font-black flex-shrink-0">3</span>
+                <span class="text-sm font-black text-white leading-tight">Possibilidades de Ingresso</span>
+              </div>
+              <div class="space-y-2 pl-1">
+                <a href="#calculadora-enem" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🧮 Calculadora ENEM/TRI</a>
+                <a href="#notas-de-corte" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">📊 Notas de Corte SISU</a>
+                <a href="#onde-tenho-chance" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🟢 Onde Tenho Chance</a>
+                <a href="#bonificacao-regional" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">📈 Cotas & Bônus Regional</a>
+              </div>
+            </div>
+
+            <!-- Etapa 4 -->
+            <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-3 hover:bg-white/15 transition-all">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-7 h-7 rounded-full bg-purple-400 text-purple-950 flex items-center justify-center text-xs font-black flex-shrink-0">4</span>
+                <span class="text-sm font-black text-white leading-tight">Planeje sua Permanência</span>
+              </div>
+              <div class="space-y-2 pl-1">
+                <a href="#permanencia-estudantil" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🏠 PNAES & Auxílios</a>
+                <a href="#jornal" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">🌱 Jornal Irúgbìn (Comunidade)</a>
+                <a href="#duvidas-frequentes" class="flex items-center gap-2 text-xs text-emerald-200 hover:text-white transition-colors">💡 Central de Dúvidas & Guia</a>
+              </div>
+            </div>
+
+
+          <!-- Barra de Busca Global Inteligente -->
+          <div class="relative max-w-2xl bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/20 shadow-inner">
+            <div class="flex items-center gap-2">
+              <span class="pl-3 text-lg opacity-80">🔍</span>
+              <input type="text" id="home-global-search-input" placeholder="Pesquise 'Pedagogia UFF', 'Medicina Macaé', 'Pádua', 'Direito'..." 
+                class="w-full bg-transparent text-white placeholder-emerald-200/70 text-xs sm:text-sm p-2 focus:outline-none" />
+              <button onclick="App.executeGlobalSearch(document.getElementById('home-global-search-input').value)" class="btn bg-emerald-500 hover:bg-emerald-400 text-emerald-950 text-xs font-bold px-4 py-2 rounded-xl whitespace-nowrap">
+                Buscar
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== BANNER SOLIDÁRIO: APOIE O ILÊ ÈKÓ ==================== -->
+      <div class="relative bg-gradient-to-br from-red-950 via-gray-900 to-amber-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-500/40 overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 opacity-10 text-9xl pointer-events-none select-none">❤️</div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          
+          <!-- Miniatura do Cartaz Oficial com Alunos & Professores -->
+          <div class="lg:col-span-4 flex flex-col items-center sm:flex-row lg:flex-col gap-4">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-xl max-w-[240px] cursor-pointer group" onclick="ApoieModule.abrirModal()">
+              <img src="assets/apoie-ile-eko.jpg" alt="Apoie o Pré-Vestibular Social ILÊ ÈKÓ" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3 py-1.5 rounded-xl bg-black/80 text-white text-[11px] font-bold shadow flex items-center gap-1">
+                  <span>🔍</span> Ampliar Cartaz & QR Code
+                </span>
+              </div>
+            </div>
+            <div class="text-center sm:text-left lg:text-center text-[11px] text-amber-200/90 font-medium">
+              Turma de estudantes e educadores populares do Núcleo ILÊ ÈKÓ IEAR/UFF & UNEafro Brasil.
+            </div>
+          </div>
+
+          <!-- Conteúdo e Caixa Pix -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/50 text-red-100 text-xs font-black uppercase tracking-wider border border-red-400/40">
+              <span>✊ Campanha Comunitária Solidária</span>
+              <span>•</span>
+              <span>Educação Popular</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+              Apoie o Pré-Vestibular Social ILÊ ÈKÓ!
+            </h2>
+
+            <p class="text-xs sm:text-sm text-amber-100 font-semibold leading-relaxed">
+              Ajude a continuar construindo sonhos através da educação popular e garantir uma alimentação saudável para nossos estudantes!
+            </p>
+
+            <!-- Box da Chave Pix com Copiar -->
+            <div class="p-4 sm:p-5 bg-black/60 rounded-2xl border border-amber-500/30 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-gray-300 flex items-center gap-1.5">
+                  <span>📱</span> <span>CHAVE PIX OFICIAL (E-MAIL):</span>
+                </span>
+                <span class="text-emerald-400 font-extrabold text-[11px] bg-emerald-950/80 px-2.5 py-0.5 rounded-lg border border-emerald-500/40">✓ Conta Oficial UFF</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 bg-gray-900/90 rounded-xl border border-gray-700">
+                <code class="font-mono text-sm sm:text-base font-black text-amber-300 break-all select-all">preeko.iear@id.uff.br</code>
+                <button onclick="ApoieModule.copiarChavePix()" class="btn bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black text-xs px-4 py-2.5 rounded-lg shadow whitespace-nowrap flex items-center justify-center gap-1.5 transition-transform hover:scale-105">
+                  <span>📋</span> <span>Copiar Chave Pix</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400 pt-1">
+                <span class="flex items-center gap-1"><span>🍎</span> Lanche saudável aos sábados</span>
+                <span>•</span>
+                <span class="flex items-center gap-1"><span>📚</span> Apostilas e materiais didáticos</span>
+                <span>•</span>
+                <span class="flex items-center gap-1"><span>✊</span> 100% Voluntário e comunitário</span>
+              </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#apoie" class="btn bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs py-3 px-5 rounded-xl shadow flex items-center gap-2 transition-all">
+                <span>❤️</span> <span>Conhecer a Campanha Completa</span>
+              </a>
+              <button onclick="ApoieModule.abrirModal()" class="btn bg-white/10 hover:bg-white/20 text-white font-bold text-xs py-3 px-4 rounded-xl border border-white/20 flex items-center gap-1.5 transition-all">
+                <span>🔍</span> <span>Ver Cartaz & QR Code</span>
+              </button>
+              <button onclick="ApoieModule.compartilharWhatsApp()" class="btn bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-3 px-4 rounded-xl shadow flex items-center gap-1.5 transition-all">
+                <span>💬</span> <span>Divulgar no WhatsApp</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DESTAQUES DA COMUNIDADE & SALA DE AULAS (VIDEOAULAS & JORNAL IRÚGBÌN) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-4 border-b border-gray-200 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-red-100 text-red-900 text-xs font-black uppercase tracking-wider rounded-full mb-1">
+              ✦ Videoaulas Gravadas & Comunidade Popular
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Salas de Aprendizado & Vozes do Pré-Vestibular</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">Videoaulas preparatórias de todas as disciplinas e a nossa revista digital comunitária oficial aberta a todos.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="#video-aulas" class="btn bg-red-700 hover:bg-red-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow flex items-center gap-1.5">
+              <span>🎥</span> Assistir Videoaulas
+            </a>
+            <a href="#jornal" class="btn bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow flex items-center gap-1.5">
+              <span>🌱</span> Ler Jornal Irúgbìn
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card Destaque Videoaulas -->
+          <div class="card p-6 sm:p-8 bg-gradient-to-br from-red-950/90 via-gray-900 to-red-950 text-white rounded-3xl shadow-xl flex flex-col justify-between border border-red-800/40 relative overflow-hidden group">
+            <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl pointer-events-none group-hover:scale-110 transition-transform">🎥</div>
+            <div class="relative z-10 space-y-3">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-red-600/40 text-red-200 text-xs font-black uppercase tracking-wider rounded-full border border-red-500/40">
+                <span>🎬</span> Videoaulas Disponíveis para Todos
+              </div>
+              <h3 class="text-2xl font-black text-white leading-tight">Sala de Videoaulas Gravadas do Pré</h3>
+              <p class="text-xs sm:text-sm text-red-100/90 leading-relaxed">
+                Aulas preparatórias completas com professores do ILÊ ÈKÓ: resolução comentada de questões do ENEM, resumos teóricos e materiais de apoio em PDF para download gratuito.
+              </p>
+              
+              <!-- Status e Destaques das Videoaulas (Dinâmico) -->
+              <div id="home-videoaulas-destaque" class="space-y-2 pt-1">
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5 truncate">
+                    <span class="w-8 h-8 rounded-xl bg-red-600/40 text-red-200 flex items-center justify-center text-sm font-bold flex-shrink-0">🎬</span>
+                    <div class="truncate">
+                      <div class="text-xs font-bold text-white truncate">Gravações em Andamento</div>
+                      <div class="text-[11px] text-red-200/80 truncate">Professores voluntários preparando aulas e materiais</div>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold bg-amber-500/20 text-amber-200 px-2.5 py-1 rounded-lg border border-amber-400/30 whitespace-nowrap ml-2">Em produção</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2 flex-wrap">
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">✍️ Redação Nota 1000</span>
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">📐 Matemática & TRI</span>
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">🏛️ História do Brasil</span>
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">🔬 Biologia & Ecologia</span>
+              </div>
+            </div>
+            <div class="pt-6 relative z-10">
+              <a href="#video-aulas" class="btn bg-red-600 hover:bg-red-500 text-white text-xs font-black py-3 px-6 rounded-2xl w-full text-center shadow-lg block transition-all">
+                Acessar Sala de Videoaulas 🎥 →
+              </a>
+            </div>
+          </div>
+
+          <!-- Card Destaque Jornal Irúgbìn -->
+          <div class="card p-6 sm:p-8 bg-gradient-to-br from-amber-950/90 via-stone-900 to-emerald-950 text-white rounded-3xl shadow-xl flex flex-col justify-between border border-amber-800/40 relative overflow-hidden group">
+            <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl pointer-events-none group-hover:scale-110 transition-transform">🌱</div>
+            <div class="relative z-10 space-y-3">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/40 text-amber-200 text-xs font-black uppercase tracking-wider rounded-full border border-amber-400/40">
+                <span>📰</span> Informativo Popular Comunitário
+              </div>
+              <h3 class="text-2xl font-black text-white leading-tight">Jornal Irúgbìn — Revista Digital</h3>
+              <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                Nossa publicação oficial comunitária: artigos sobre permanência estudantil, técnicas de redação com repertório afro-brasileiro, memória periférica e leitor interativo de revista.
+              </p>
+
+              <!-- Artigos da Edição em Destaque -->
+              <div class="space-y-2 pt-1">
+                <a href="#jornal" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between transition-all block">
+                  <div class="truncate">
+                    <div class="text-[10px] uppercase font-bold text-amber-300">Destaque da Edição #01</div>
+                    <div class="text-xs font-bold truncate text-white">Permanência Universitária: O Desafio de Estar e Ficar</div>
+                  </div>
+                  <span class="text-[10px] font-bold text-amber-200 whitespace-nowrap pl-2">Ler →</span>
+                </a>
+                <a href="#jornal" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between transition-all block">
+                  <div class="truncate">
+                    <div class="text-[10px] uppercase font-bold text-amber-300">Redação & Pensamento Crítico</div>
+                    <div class="text-xs font-bold truncate text-white">A Escrita da Liberdade: Desvendando a Redação 1000</div>
+                  </div>
+                  <span class="text-[10px] font-bold text-amber-200 whitespace-nowrap pl-2">Ler →</span>
+                </a>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2 flex-wrap">
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">📖 Leitor Estilo Revista</span>
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">📥 Download em PDF</span>
+                <span class="text-[11px] font-bold bg-white/10 px-2.5 py-1 rounded-lg">📜 Temas Tradicional / Dark</span>
+              </div>
+            </div>
+            <div class="pt-6 relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a href="#jornal" onclick="if(window.JornalModule) JornalModule.setModoLeitura('revista')" class="btn bg-amber-600 hover:bg-amber-500 text-white text-xs font-black py-3 px-2 rounded-2xl text-center shadow-lg block transition-all flex items-center justify-center gap-1.5">
+                <span>📖</span> Ler Revista
+              </a>
+              <a href="#jornal" onclick="if(window.JornalModule) JornalModule.setModoLeitura('jornal')" class="btn bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-black py-3 px-2 rounded-2xl text-center shadow-lg block transition-all flex items-center justify-center gap-1.5">
+                <span>📰</span> Ler Jornal
+              </a>
+              <a href="#jornal" onclick="if(window.JornalModule) JornalModule.setModoLeitura('pdf')" class="btn bg-red-700 hover:bg-red-600 text-white text-xs font-black py-3 px-2 rounded-2xl text-center shadow-lg block transition-all flex items-center justify-center gap-1.5">
+                <span>📄</span> Ver PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OS 4 GRANDES DIFERENCIAIS EXCLUSIVOS EM DESTAQUE -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="px-3.5 py-1.5 bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider rounded-full">
+            ✦ Inovações Exclusivas ILÊ ÈKÓ
+          </span>
+          <h2 class="text-3xl font-black text-gray-900 mt-3">Ferramentas de Ponta Inéditas para Vestibulandos</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">Desenvolvidas com inteligência pedagógica e rigor técnico para a sua aprovação.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card p-6 bg-white border border-emerald-200 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-2xl mb-4">✍️</div>
+              <h3 class="font-black text-gray-900 text-lg mb-2">Laboratório de Redação C5</h3>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                Detector automático dos 5 elementos da proposta de intervenção (Agente, Ação, Meio, Efeito e Detalhamento) e auditoria de conectivos.
+              </p>
+            </div>
+            <a href="#laboratorio-redacao" class="btn btn-primary bg-emerald-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center">
+              Analisar Redação →
+            </a>
+          </div>
+
+          <div class="card p-6 bg-white border border-emerald-200 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-2xl mb-4">📅</div>
+              <h3 class="font-black text-gray-900 text-lg mb-2">Planner Semanal Inteligente</h3>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                Cronograma semanal personalizado de acordo com suas horas disponíveis (2h, 4h ou 6h/dia) com blocos Pomodoro e simulados.
+              </p>
+            </div>
+            <a href="#cronograma-estudos" class="btn btn-primary bg-emerald-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center">
+              Montar Cronograma →
+            </a>
+          </div>
+
+          <div class="card p-6 bg-white border border-emerald-200 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-2xl mb-4">📈</div>
+              <h3 class="font-black text-gray-900 text-lg mb-2">Simulador de Bônus SISU</h3>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                Calcule o impacto do bônus regional (+10% a +20%) em federais como UFPE, UFC, UFRN e UFPA e veja os cursos desbloqueados.
+              </p>
+            </div>
+            <a href="#bonificacao-regional" class="btn btn-primary bg-emerald-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center">
+              Simular Bônus Regional →
+            </a>
+          </div>
+
+          <div class="card p-6 bg-white border border-emerald-200 rounded-3xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-2xl mb-4">🏠</div>
+              <h3 class="font-black text-gray-900 text-lg mb-2">Permanência & Bolsas PNAES</h3>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                Calculadora de custo de vida para morar e estudar fora e guia de bolsas de R$ 700 a R$ 1.400 do Governo Federal.
+              </p>
+            </div>
+            <a href="#permanencia-estudantil" class="btn btn-primary bg-emerald-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl text-center">
+              Calcular Custos & Bolsas →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÉTRICAS & INDICADORES DE CONFIABILIDADE -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="card p-5 text-center bg-white border border-emerald-100 rounded-2xl shadow-sm">
+          <span class="text-2xl sm:text-3xl font-black text-emerald-900 block">250+</span>
+          <span class="text-xs font-semibold text-gray-500">Campi & Polos Mapeados</span>
+        </div>
+        <div class="card p-5 text-center bg-white border border-emerald-100 rounded-2xl shadow-sm">
+          <span class="text-2xl sm:text-3xl font-black text-emerald-900 block">80+</span>
+          <span class="text-xs font-semibold text-gray-500">Cursos Superiores Detalhados</span>
+        </div>
+        <div class="card p-5 text-center bg-white border border-emerald-100 rounded-2xl shadow-sm">
+          <span class="text-2xl sm:text-3xl font-black text-emerald-900 block">1.000+</span>
+          <span class="text-xs font-semibold text-gray-500">Notas de Corte SISU & Cotas</span>
+        </div>
+        <div class="card p-5 text-center bg-white border border-emerald-100 rounded-2xl shadow-sm">
+          <span class="text-2xl sm:text-3xl font-black text-emerald-900 block">100%</span>
+          <span class="text-xs font-semibold text-gray-500">Público, Gratuito e Social</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: TESTE VOCACIONAL ==================== -->
+    <section id="view-teste-vocacional" class="app-view hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="px-3.5 py-1.5 bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider rounded-full">
+          ✦ Teste Vocacional Interativo
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 mb-3">Descubra Sua Vocação e Cursos em Sintonia</h2>
+        <p class="text-sm text-gray-600">
+          Responda com sinceridade às 8 etapas reflexivas. Ao final, apresentaremos seu perfil vocacional e cursos com maior compatibilidade.
+        </p>
+      </div>
+
+      <div id="vocational-quiz-container" class="max-w-3xl mx-auto"></div>
+      <div id="vocational-result-container" class="max-w-4xl mx-auto hidden"></div>
+    </section>
+
+    <!-- ==================== VIEW: LABORATÓRIO DE REDAÇÃO NOTA 1000 ==================== -->
+    <section id="view-laboratorio-redacao" class="app-view hidden space-y-8">
+      <div id="essay-lab-container"></div>
+    </section>
+
+    <!-- ==================== VIEW: ADMINISTRAÇÃO ==================== -->
+    <section id="view-admin" class="app-view hidden space-y-8">
+      <div id="admin-container"></div>
+    </section>
+
+    <!-- ==================== VIEW: SIMULADO ENEM ==================== -->
+    <section id="view-simulado" class="app-view hidden space-y-8">
+      <div id="simulado-container"></div>
+    </section>
+
+    <!-- ==================== VIEW: CRONOGRAMA DE ESTUDOS SEMANAL ==================== -->
+    <section id="view-cronograma-estudos" class="app-view hidden space-y-8">
+      <div id="study-planner-container"></div>
+    </section>
+
+    <!-- ==================== VIEW: SIMULADOR DE BONIFICAÇÃO REGIONAL ==================== -->
+    <section id="view-bonificacao-regional" class="app-view hidden space-y-8">
+      <div id="bonus-regional-container"></div>
+    </section>
+
+    <!-- ==================== VIEW: PERMANÊNCIA ESTUDANTIL & PNAES ==================== -->
+    <section id="view-permanencia-estudantil" class="app-view hidden space-y-8">
+      <div id="permanencia-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: CURSOS ==================== -->
+    <section id="view-cursos" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Catálogo Nacional de Cursos de Graduação</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Explore carreiras, mercado de trabalho, grade de disciplinas e parâmetros de notas de corte SISU na Capital e no Interior.
+        </p>
+      </div>
+      <div id="courses-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: UNIVERSIDADES ==================== -->
+    <section id="view-universidades" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Guia Nacional de Universidades e Institutos Federais</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Consulte instituições públicas federais, estaduais e privadas por estado, região e polos em todo o Brasil.
+        </p>
+      </div>
+      <div id="universidades-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: NOTAS DE CORTE ==================== -->
+    <section id="view-notas-de-corte" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Consulta de Notas de Corte SISU & Rankings</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Base oficial integrada com o <strong>Portal Único de Acesso ao Ensino Superior (MEC - acessounico.mec.gov.br)</strong>, com maiores e menores notas de corte, ampla concorrência e cotas da Lei nº 14.723/2023 em campi da capital e interior do Brasil.
+        </p>
+      </div>
+      <div id="cutoffs-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: CALCULADORA ENEM ==================== -->
+    <section id="view-calculadora-enem" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Calculadora ENEM: Média Simples & Ponderada</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Insira suas notas nas 5 áreas de conhecimento e configure os pesos específicos da sua universidade pretendida.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Formulário de Notas e Pesos -->
+        <div class="card p-6 md:p-8 bg-white border border-gray-200 rounded-3xl shadow-sm lg:col-span-2 space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100 flex-wrap gap-2">
+            <h3 class="text-lg font-bold text-gray-900">Suas Notas por Área de Conhecimento (0 a 1000)</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-500 font-semibold">Predefinições de Pesos:</span>
+              <select id="calc-preset-select" class="text-xs font-semibold p-2 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                <option value="padrao">Pesos Iguais (Média Padrão)</option>
+                <option value="medicina">Medicina & Saúde</option>
+                <option value="tecnologia">Tecnologia & Exatas</option>
+                <option value="direito">Direito & Humanas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Linguagens -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 bg-gray-50 rounded-2xl border border-gray-100">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-800">1. Linguagens, Códigos e suas Tecnologias</label>
+                <span class="text-[11px] text-gray-500">Língua Portuguesa, Literatura, Artes e Língua Estrangeira</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="calc-input-linguagens" min="0" max="1000" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 text-center" />
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] text-gray-500 font-semibold">Peso:</span>
+                  <input type="number" id="calc-weight-linguagens" min="1" max="5" value="1" class="w-12 p-2 bg-white border border-gray-200 rounded-xl text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Humanas -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 bg-gray-50 rounded-2xl border border-gray-100">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-800">2. Ciências Humanas e suas Tecnologias</label>
+                <span class="text-[11px] text-gray-500">História, Geografia, Filosofia e Sociologia</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="calc-input-humanas" min="0" max="1000" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 text-center" />
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] text-gray-500 font-semibold">Peso:</span>
+                  <input type="number" id="calc-weight-humanas" min="1" max="5" value="1" class="w-12 p-2 bg-white border border-gray-200 rounded-xl text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Natureza -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 bg-gray-50 rounded-2xl border border-gray-100">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-800">3. Ciências da Natureza e suas Tecnologias</label>
+                <span class="text-[11px] text-gray-500">Física, Química e Biologia</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="calc-input-natureza" min="0" max="1000" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 text-center" />
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] text-gray-500 font-semibold">Peso:</span>
+                  <input type="number" id="calc-weight-natureza" min="1" max="5" value="1" class="w-12 p-2 bg-white border border-gray-200 rounded-xl text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Matemática -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 bg-gray-50 rounded-2xl border border-gray-100">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-800">4. Matemática e suas Tecnologias</label>
+                <span class="text-[11px] text-gray-500">Álgebra, Geometria, Estatística e Funções</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="calc-input-matematica" min="0" max="1000" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 text-center" />
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] text-gray-500 font-semibold">Peso:</span>
+                  <input type="number" id="calc-weight-matematica" min="1" max="5" value="1" class="w-12 p-2 bg-white border border-gray-200 rounded-xl text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Redação -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-extrabold text-emerald-950">5. Redação Dissertativa-Argumentativa</label>
+                <span class="text-[11px] text-emerald-800">Texto em prosa avaliado em 5 competências (0 a 1000)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="calc-input-redacao" min="0" max="1000" class="w-full p-2 bg-white border border-emerald-300 rounded-xl text-sm font-black text-emerald-950 text-center" />
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] text-emerald-800 font-semibold">Peso:</span>
+                  <input type="number" id="calc-weight-redacao" min="1" max="5" value="1" class="w-12 p-2 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-center" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel de Resultados & Radar -->
+        <div class="card p-6 md:p-8 bg-white border border-gray-200 rounded-3xl shadow-sm flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="text-base font-bold text-gray-900 mb-4 flex items-center gap-2">
+              <span>📊</span> Médias Calculadas
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+                <span class="text-xs text-gray-500 font-semibold block">Média Simples</span>
+                <span id="calc-res-simple-avg" class="text-2xl font-black text-gray-900">708.00</span>
+              </div>
+              <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-center">
+                <span class="text-xs text-emerald-800 font-semibold block">Média Ponderada</span>
+                <span id="calc-res-weighted-avg" class="text-2xl font-black text-emerald-950">708.00</span>
+              </div>
+            </div>
+
+            <!-- Gráfico Radar -->
+            <div class="mb-4 flex flex-col items-center">
+              <canvas id="calc-radar-canvas" width="280" height="240" class="max-w-full"></canvas>
+            </div>
+
+            <!-- Faixa de Competitividade -->
+            <div class="p-3.5 bg-gray-50 rounded-2xl border border-gray-100 text-xs">
+              <div class="mb-1">
+                <span id="calc-res-tri-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                  Faixa Competitiva
+                </span>
+              </div>
+              <p id="calc-res-tri-text" class="text-gray-600 text-[11px] leading-relaxed">
+                Excelente pontuação para Pedagogia, Direito, Psicologia, Enfermagem e Computação na maioria das federais.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100">
+            <a href="#onde-tenho-chance" class="btn btn-primary bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-3 px-4 rounded-xl w-full text-center block shadow">
+              Descubra Onde Sua Nota Pode Chegar 🟢 →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: ONDE TENHO CHANCE ==================== -->
+    <section id="view-onde-tenho-chance" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <span class="px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider rounded-full">
+          ✦ Simulador Inteligente de Compatibilidade
+        </span>
+        <h2 class="text-3xl font-extrabold text-gray-900 mt-2">Descubra Onde Sua Nota Pode Chegar</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Comparamos sua média do ENEM com a base histórica de notas de corte oficiais do SISU/MEC em todo o Brasil.
+        </p>
+      </div>
+
+      <!-- Filtros Rápidos -->
+      <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-bold text-gray-700">Sua Média:</label>
+          <input type="number" id="match-input-score" step="0.1" class="w-24 p-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-emerald-900 text-center" 
+            onchange="MatchEngine.render()" />
+          <button onclick="MatchEngine.render()" class="btn btn-primary bg-emerald-800 text-white text-xs px-3 py-2 rounded-xl">Recalcular</button>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <select onchange="MatchEngine.filterByState(this.value)" class="p-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500">
+            <option value="TODOS">Todos os Estados (UF)</option>
+            <option value="RJ" selected>Rio de Janeiro (RJ)</option>
+            <option value="SP">São Paulo (SP)</option>
+            <option value="MG">Minas Gerais (MG)</option>
+            <option value="BA">Bahia (BA)</option>
+            <option value="PE">Pernambuco (PE)</option>
+            <option value="DF">Distrito Federal (DF)</option>
+            <option value="PA">Pará (PA)</option>
+          </select>
+
+          <select onchange="MatchEngine.filterByQuota(this.value)" class="p-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500">
+            <option value="TODAS">Todas as Modalidades</option>
+            <option value="Ampla">Ampla Concorrência</option>
+            <option value="PPI">Cota PPI (Pretos, Pardos e Indígenas)</option>
+            <option value="Escola Pública">Cota Escola Pública (L1/L2)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="match-results-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 8: COMPARADOR ==================== -->
+    <section id="view-comparador" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Compare Universidades e Cursos Lado a Lado</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Analise notas de corte históricas, localização de todos os campi na Capital e no Interior, turnos e diferenciais.
+        </p>
+      </div>
+      <div id="comparator-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 9: FORMAS DE INGRESSO & GUIA ==================== -->
+    <section id="view-formas-de-ingresso" class="app-view hidden space-y-8">
+      <div class="mb-6">
+        <span class="px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider rounded-full">
+          ✦ Portal Oficial de Formas de Ingresso MEC / INEP / SISU
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mt-2">Como Entrar na Faculdade: Guia Completo</h2>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
+          Orientações completas e oficiais sobre o SISU 2025, bolsas integrais do PROUNI, FIES Social, a Nova Lei de Cotas (Lei nº 14.723/2023) e vestibulares próprios com botões interativos para cada programa.
+        </p>
+      </div>
+
+      <div id="guides-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 10: CENTRAL DE DÚVIDAS & GUIA DO VESTIBULANDO ==================== -->
+    <section id="view-duvidas-frequentes" class="app-view hidden space-y-6 sm:space-y-8">
+      
+      <!-- Banner / Cabeçalho Principal -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white p-6 sm:p-10 shadow-xl border border-emerald-800">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/40 text-emerald-200 text-xs font-bold uppercase tracking-wider">
+            <span>💡</span> <span>Suporte & Guia Oficial ILÊ ÈKÓ</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+            Central de Dúvidas & Guia do Vestibulando
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-2xl">
+            Tudo o que você precisa saber sobre <strong>Lei de Cotas (Lei nº 14.723)</strong>, <strong>Pesos e Notas no SISU</strong>, <strong>Redação Nota 1000</strong>, <strong>Permanência Estudantil (PNAES)</strong> e <strong>Documentação para Matrícula</strong> — com respostas oficiais e curadoria dos professores do Pré-Vestibular Social ILÊ ÈKÓ (IEAR / UFF).
+          </p>
+
+          <!-- Badges de Confiabilidade -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap pt-2 text-[11px] font-semibold text-emerald-300">
+            <span class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg">🏛️ Base Oficial MEC / INEP</span>
+            <span class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg">📜 Nova Lei de Cotas 2024/2026</span>
+            <span class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg">⚡ Respostas Diretas e Sem Chaves</span>
+          </div>
+        </div>
+
+        <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none select-none text-9xl">
+          💡
+        </div>
+      </div>
+
+      <!-- Barra de Busca Inteligente + Ações Globais -->
+      <div class="bg-white rounded-3xl border border-gray-200 p-4 sm:p-6 shadow-sm space-y-4">
+        
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 justify-between">
+          <!-- Campo de Busca -->
+          <div class="relative flex-1">
+            <input type="text" id="faq-search-input"
+              placeholder="Digite sua dúvida ou palavra-chave (ex: cota de renda, TRI, UFF, PNAES, redação, documento)..."
+              class="w-full pl-10 pr-10 py-3 bg-gray-50 hover:bg-gray-100/80 focus:bg-white border border-gray-200 rounded-2xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition-all font-medium" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button type="button" onclick="document.getElementById('faq-search-input').value=''; DuvidasFrequentes.setSearch('');"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold p-1" title="Limpar busca">
+              ✕
+            </button>
+          </div>
+
+          <!-- Botões Expandir / Recolher Todas -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="DuvidasFrequentes.expandAll()"
+              class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-900 text-xs font-bold border border-gray-200 transition-all flex items-center gap-1.5 shadow-2xs">
+              <span>➕</span> <span>Expandir Todas</span>
+            </button>
+            <button type="button" onclick="DuvidasFrequentes.collapseAll()"
+              class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-emerald-900 text-xs font-bold border border-gray-200 transition-all flex items-center gap-1.5 shadow-2xs">
+              <span>➖</span> <span>Recolher</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros Rápidos por Categoria (Pills) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 select-none" id="faq-category-pills"></div>
+
+        <!-- Contador de Resultados -->
+        <div class="text-[11px] text-gray-500 pt-1" id="faq-results-count"></div>
+      </div>
+
+      <!-- Container do Acordeão de Dúvidas -->
+      <div id="faq-items-container" class="space-y-3"></div>
+
+      <!-- Card Final: Atendimento & Dúvida Personalizada -->
+      <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-black uppercase tracking-wider">
+              <span>📬</span> <span>Atendimento Coletivo ILÊ ÈKÓ</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-emerald-950">
+              Não encontrou a resposta para a sua situação específica?
+            </h3>
+            <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed max-w-xl">
+              Nossa equipe de professores e educadores populares voluntários do <strong>Pré-Vestibular Social ILÊ ÈKÓ (IEAR / UFF)</strong> está pronta para orientar você na conferência de cotas, recursos de notas e preparação para os vestibulares.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+            <a href="mailto:preeko.iear@id.uff.br?subject=[Dúvida do Vestibulando - Plataforma ILÊ ÈKÓ]&body=Olá equipe do ILÊ ÈKÓ,%0D%0A%0D%0AMeu nome é:%0D%0AMinha dúvida é sobre:"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-md transition-all">
+              <span>✉️</span> <span>Enviar E-mail para preeko.iear@id.uff.br</span>
+            </a>
+            <a href="#jornal"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-900 font-bold text-xs border border-emerald-200 transition-all">
+              <span>🌱</span> <span>Ver Jornal Irúgbìn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 11: SOBRE O ILÊ ÈKÓ ==================== -->
+    <section id="view-sobre" class="app-view hidden space-y-8">
+      <div class="bg-white rounded-3xl border border-gray-200 p-8 md:p-12 shadow-sm space-y-8">
+        <div class="flex flex-col md:flex-row items-center gap-8 pb-8 border-b border-gray-100">
+          <img src="assets/logo-ile-eko.png" alt="Logo ILÊ ÈKÓ" class="w-36 h-36 object-contain rounded-full border-4 border-emerald-800 shadow-md flex-shrink-0" />
+          <div>
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider rounded-full">
+              ✦ Pré-Vestibular Social
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mt-2 mb-2">Sobre o ILÊ ÈKÓ</h2>
+            <p class="text-base text-gray-600 leading-relaxed">
+              <strong>ILÊ ÈKÓ</strong> significa em Yorubá <em>"Casa do Conhecimento"</em> ou <em>"Casa do Aprendizado"</em>. Somos um movimento educacional popular voltado a democratizar o acesso ao ensino superior para a juventude negra, periférica e de escolas públicas.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+            <h3 class="text-base font-extrabold text-emerald-900 mb-2">🎯 Missão</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Oferecer preparação acadêmica crítica, orientação vocacional e suporte estratégico para que estudantes das classes populares ingressem e permaneçam nas melhores universidades do país.
+            </p>
+          </div>
+          <div class="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+            <h3 class="text-base font-extrabold text-emerald-900 mb-2">👁️ Visão</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Ser referência em educação popular antirracista, emancipadora e tecnológica, transformando vidas e comunidades através do poder libertador do conhecimento.
+            </p>
+          </div>
+          <div class="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+            <h3 class="text-base font-extrabold text-emerald-900 mb-2">🌱 Valores & Ancestralidade</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              Pertencimento comunitário, rigor pedagógico, ética, justiça social, acolhimento integral e valorização da ancestralidade simbolizada pelo Baobá e o símbolo Adinkra <em>Mate Masie</em>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Seção: Como Manter o ILÊ ÈKÓ Ativo (Campanha Solidária Pix) -->
+        <div class="mt-8 p-6 sm:p-8 bg-gradient-to-br from-red-950 via-gray-900 to-amber-950 text-white rounded-3xl border border-amber-500/40 shadow-xl flex flex-col md:flex-row items-center gap-6">
+          <img src="assets/apoie-ile-eko.jpg" alt="Apoie o ILÊ ÈKÓ" class="w-28 h-36 object-cover rounded-2xl shadow-lg border-2 border-amber-400 shrink-0 cursor-pointer" onclick="ApoieModule.abrirModal()" />
+          <div class="space-y-3 flex-1">
+            <span class="px-3 py-1 bg-red-600/50 text-red-200 text-xs font-black uppercase tracking-wider rounded-full border border-red-400/40">
+              ✊ Solidariedade & Educação Popular
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-white">Como Manter o ILÊ ÈKÓ Ativo?</h3>
+            <p class="text-xs sm:text-sm text-amber-100 leading-relaxed">
+              O Pré-Vestibular Social ILÊ ÈKÓ é gratuito para todos os estudantes. Para mantermos as atividades presenciais aos sábados, a alimentação saudável dos alunos e a impressão de materiais pedagógicos, contamos com o apoio solidário de amigos, apoiadores e da comunidade popular.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="ApoieModule.copiarChavePix()" class="btn bg-amber-500 hover:bg-amber-400 text-amber-950 font-black text-xs px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition-all">
+                <span>📋</span> <span>Copiar Chave Pix: preeko.iear@id.uff.br</span>
+              </button>
+              <a href="#apoie" class="btn bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/20 flex items-center gap-1.5 transition-all">
+                <span>❤️</span> <span>Ver Campanha Completa</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 12: DASHBOARD DO ESTUDANTE ==================== -->
+    <section id="view-dashboard" class="app-view hidden space-y-8">
+      <div id="dashboard-content-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 13: FONTES E METODOLOGIA ==================== -->
+    <section id="view-fontes" class="app-view hidden space-y-8">
+      <div class="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm space-y-6">
+        <h2 class="text-2xl font-black text-gray-900">Transparência de Dados e Fontes Oficiais</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          A plataforma **ILÊ ÈKÓ** preza pelo mais alto rigor e honestidade na apresentação de dados. Nenhuma nota de corte ou curso é inventado.
+        </p>
+
+        <div class="space-y-4 text-xs text-gray-700">
+          <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+            <strong>1. Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP):</strong> Microdados do ENEM e relatórios pedagógicos de proficiência TRI.
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+            <strong>2. Ministério da Educação (MEC) / Portal SISU:</strong> Termos de adesão das universidades públicas federais e estaduais e notas de corte parciais e finais do SISU 2024 e 2025.
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+            <strong>3. Portais Institucionais e Comissões de Vestibular:</strong> UFRJ, UERJ, UFF, UNIRIO, USP (FUVEST), UNICAMP (COMVEST), UFMG, UFBA, UFPE, UFSC, UFPR e UnB.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 14: VIDEOAULAS ==================== -->
+    <section id="view-video-aulas" class="app-view hidden space-y-8">
+      <div id="video-aulas-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 15: JORNAL DO PRÉ ==================== -->
+    <section id="view-jornal" class="app-view hidden space-y-8">
+      <div id="jornal-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 16: APOIE O ILÊ ÈKÓ ==================== -->
+    <section id="view-apoie" class="app-view hidden space-y-8">
+      <div id="apoie-content-container"></div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer class="bg-emerald-950 text-white border-t border-emerald-900 mt-20 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Banner Solidário Pix no Rodapé -->
+      <div class="mb-12 p-6 bg-gradient-to-r from-red-950 via-stone-900 to-amber-950 rounded-3xl border border-amber-500/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="flex items-center gap-4">
+          <img src="assets/apoie-ile-eko.jpg" alt="Apoie o ILÊ ÈKÓ" class="w-16 h-20 object-cover rounded-xl shadow-md border-2 border-amber-400 shrink-0 cursor-pointer" onclick="ApoieModule.abrirModal()" />
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-wider">Campanha Solidária Popular</span>
+            <h3 class="text-base sm:text-lg font-black text-white mt-1">Ajude a Manter o Pré-Vestibular ILÊ ÈKÓ Ativo!</h3>
+            <p class="text-xs text-amber-100/90 leading-relaxed max-w-xl">
+              Educação popular e alimentação saudável para nossos vestibulandos. Faça uma doação solidária via Pix!
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="bg-black/50 px-3 py-2 rounded-xl border border-white/10 text-right">
+            <span class="text-[10px] text-gray-400 block font-bold">Chave Pix (E-mail):</span>
+            <code class="text-xs font-mono font-bold text-amber-300">preeko.iear@id.uff.br</code>
+          </div>
+          <button onclick="ApoieModule.copiarChavePix()" class="btn bg-amber-500 hover:bg-amber-400 text-amber-950 font-black text-xs px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition-all">
+            <span>📋</span> <span>Copiar Pix</span>
+          </button>
+          <a href="#apoie" class="btn bg-red-600 hover:bg-red-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition-all">
+            <span>❤️</span> <span>Ver Campanha</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        
+        <!-- Bloco 1: Identidade -->
+        <div class="md:col-span-1 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo-ile-eko.png" alt="Logo ILÊ ÈKÓ" class="w-12 h-12 object-contain rounded-full border-2 border-emerald-600" />
+            <div>
+              <span class="font-black text-lg text-white">ILÊ ÈKÓ</span>
+              <span class="block text-[10px] text-emerald-400 font-bold uppercase">Pré-Vestibular Social</span>
+            </div>
+          </div>
+          <p class="text-xs text-emerald-200/80 leading-relaxed">
+            Plataforma inteligente de orientação vocacional, simulação de notas do ENEM, redação e acesso ao ensino superior.
+          </p>
+        </div>
+
+        <!-- Bloco 2: Ferramentas -->
+        <div>
+          <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-4">Ferramentas de Elite</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100">
+            <li><a href="#laboratorio-redacao" class="hover:text-white transition-colors">Laboratório de Redação C5</a></li>
+            <li><a href="#cronograma-estudos" class="hover:text-white transition-colors">Planner Semanal Inteligente</a></li>
+            <li><a href="#bonificacao-regional" class="hover:text-white transition-colors">Simulador de Bônus SISU</a></li>
+            <li><a href="#permanencia-estudantil" class="hover:text-white transition-colors">Permanência & PNAES</a></li>
+            <li><a href="#calculadora-enem" class="hover:text-white transition-colors">Calculadora ENEM & TRI</a></li>
+          </ul>
+        </div>
+
+        <!-- Bloco 3: Catálogos & Dados -->
+        <div>
+          <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-4">Catálogos & Guias</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-100">
+            <li><a href="#cursos" class="hover:text-white transition-colors">Catálogo de Cursos Nacionais</a></li>
+            <li><a href="#universidades" class="hover:text-white transition-colors">Guia de Universidades e IFs</a></li>
+            <li><a href="#notas-de-corte" class="hover:text-white transition-colors">Notas de Corte SISU</a></li>
+            <li><a href="#formas-de-ingresso" class="hover:text-white transition-colors">SISU, PROUNI, FIES & Cotas</a></li>
+            <li><a href="#dashboard" class="hover:text-white transition-colors">Painel do Estudante</a></li>
+          </ul>
+        </div>
+
+        <!-- Bloco 4: Compromisso & Fontes -->
+        <div>
+          <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-4">Compromisso Social</h4>
+          <p class="text-xs text-emerald-200/80 leading-relaxed mb-3">
+            Construído para fortalecer a educação pública, inclusiva e antirracista em todo o Brasil.
+          </p>
+          <a href="#fontes-e-metodologia" class="inline-block text-xs font-bold text-emerald-300 hover:underline">
+            Fontes & Metodologia Oficial →
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-emerald-900 text-xs text-emerald-400/70 flex flex-wrap items-center justify-between gap-4">
+        <span>© 2026 Pré-Vestibular Social ILÊ ÈKÓ. Todos os direitos reservados.</span>
+        <span>Apoio ao Estudante de Ensino Médio e Pré-Vestibular</span>
+      </div>
+    </div>
+  </footer>
+
+    </div><!-- Fim da Coluna de Conteúdo Principal + Rodapé -->
+  </div><!-- Fim do App Shell (Sidebar + Conteúdo) -->
+
+  <!-- SCRIPTS DA APLICAÇÃO (Dados + Módulos + App) -->
+  <script src="js/data/universities.js"></script>
+  <script src="js/data/courses.js"></script>
+  <script src="js/data/cutoffs.js"></script>
+  <script src="js/data/vocational_quiz.js"></script>
+  <script src="js/data/educational_guides.js"></script>
+  <script src="js/data/inep_courses.js"></script>
+  <script src="js/data/edicao_outubro_pdf.js"></script>
+  
+  <script src="js/modules/accessibility.js"></script>
+  <script src="js/modules/router.js"></script>
+  <script src="js/modules/vocational_engine.js"></script>
+  <script src="js/modules/enem_calculator.js"></script>
+  <script src="js/modules/match_engine.js"></script>
+  <script src="js/modules/comparator_engine.js"></script>
+  <script src="js/modules/essay_lab.js"></script>
+  <script src="js/modules/study_planner.js"></script>
+  <script src="js/modules/bonus_regional.js"></script>
+  <script src="js/modules/permanencia_calculator.js"></script>
+  <script src="js/modules/duvidas_frequentes.js"></script>
+  <script src="js/modules/student_dashboard.js"></script>
+  <script src="js/modules/search_filter.js"></script>
+  
+  <script src="js/modules/inep_generator.js"></script>
+  <script src="js/modules/simulado.js"></script>
+  <script src="js/modules/midia_comunitaria.js"></script>
+  <script src="js/modules/apoie_projeto.js"></script>
+  <script src="js/modules/admin_panel.js"></script>
+  
+  <script src="js/app.js"></script>
+
+  <!-- Auth Gate para Funcionalidades Protegidas -->
+  <script>
+    // Rotas que exigem login. O visitante vê a home, "sobre", "jornal", "video-aulas", "duvidas-frequentes" e "formas-de-ingresso" livremente.
+    const ROTAS_PROTEGIDAS = [
+      'teste-vocacional','cursos','universidades','notas-de-corte',
+      'calculadora-enem','onde-tenho-chance','comparador','laboratorio-redacao',
+      'cronograma-estudos','bonificacao-regional','permanencia-estudantil',
+      'dashboard','simulado','fontes-e-metodologia','admin'
+    ];
+
+    function isLoggedIn() {
+      try {
+        const u = JSON.parse(localStorage.getItem('ile_eko_google_user') || 'null');
+        return !!(u && u.isLoggedIn);
+      } catch(e) { return false; }
+    }
+
+    function checkRouteAuth() {
+      const hash = window.location.hash.replace('#','').split('/')[0] || 'home';
+      if (ROTAS_PROTEGIDAS.includes(hash) && !isLoggedIn()) {
+        // Mostra toast e abre modal de login
+        if (window.AuthManager) {
+          const banner = document.createElement('div');
+          banner.className = 'fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-emerald-900 text-white text-xs font-bold px-6 py-3 rounded-2xl shadow-2xl border border-emerald-600 animate-bounce';
+          banner.textContent = '🔐 Faça login para acessar esta funcionalidade';
+          document.body.appendChild(banner);
+          setTimeout(() => banner.remove(), 3000);
+          AuthManager.renderAuthGate();
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', checkRouteAuth);
+    document.addEventListener('DOMContentLoaded', () => setTimeout(checkRouteAuth, 500));
+  </script>
+</body>
+</html>
